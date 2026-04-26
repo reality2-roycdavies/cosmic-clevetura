@@ -3,18 +3,18 @@
 //! Monitors the active window and applies the matching profile's settings
 //! to the keyboard when the focused application changes.
 
-use crate::config::{AppProfile, Config};
-use crate::keyboard::KeyboardConnection;
+use clevetura_cli::config::{AppProfile, Config};
+use clevetura_cli::keyboard::KeyboardConnection;
 
 /// Apply a profile's settings to the keyboard.
 pub fn apply_profile(conn: &KeyboardConnection, profile: &AppProfile) {
     let _ = conn.set_sensitivity(profile.sensitivity);
     let _ = conn.set_slider(
-        crate::keyboard::Slider::Left,
+        clevetura_cli::keyboard::Slider::Left,
         &profile.left_slider,
     );
     let _ = conn.set_slider(
-        crate::keyboard::Slider::Right,
+        clevetura_cli::keyboard::Slider::Right,
         &profile.right_slider,
     );
 }
@@ -23,11 +23,11 @@ pub fn apply_profile(conn: &KeyboardConnection, profile: &AppProfile) {
 pub fn apply_defaults(conn: &KeyboardConnection, config: &Config) {
     let _ = conn.set_sensitivity(config.sensitivity);
     let _ = conn.set_slider(
-        crate::keyboard::Slider::Left,
+        clevetura_cli::keyboard::Slider::Left,
         &config.left_slider,
     );
     let _ = conn.set_slider(
-        crate::keyboard::Slider::Right,
+        clevetura_cli::keyboard::Slider::Right,
         &config.right_slider,
     );
 }

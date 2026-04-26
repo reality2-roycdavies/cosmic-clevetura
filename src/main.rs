@@ -1,14 +1,12 @@
 mod applet;
-mod ble;
-mod config;
-mod hid;
-mod keyboard;
 mod profiles;
-mod proto;
 mod settings;
 mod settings_cli;
 mod settings_page;
-mod slider_actions;
+
+// Hardware comms (HID + BLE + protobuf) and Config now live in the
+// clevetura-cli crate, shared with the kde-clevetura plasmoid.
+use clevetura_cli::{ble, hid, keyboard, proto};
 
 const APPLET_ID: &str = "io.github.reality2_roycdavies.cosmic-clevetura";
 

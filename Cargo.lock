@@ -725,6 +725,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724"
 
 [[package]]
+name = "clevetura-cli"
+version = "0.1.0"
+source = "git+https://github.com/reality2-roycdavies/clevetura-cli.git?branch=main#8972fb77787aa0240802a198c54cb9821a7e7b46"
+dependencies = [
+ "base64",
+ "btleplug",
+ "crc32fast",
+ "dirs",
+ "futures",
+ "hidapi",
+ "prost",
+ "serde",
+ "serde_json",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
 name = "clipboard-win"
 version = "5.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -885,18 +903,11 @@ dependencies = [
 name = "cosmic-clevetura"
 version = "0.1.0"
 dependencies = [
- "base64",
- "btleplug",
- "crc32fast",
- "dirs",
- "futures",
- "hidapi",
+ "clevetura-cli",
  "libcosmic",
- "prost",
  "serde",
  "serde_json",
  "tokio",
- "uuid",
 ]
 
 [[package]]

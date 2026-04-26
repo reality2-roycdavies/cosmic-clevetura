@@ -1,6 +1,6 @@
 //! CLI settings protocol for cosmic-applet-settings hub integration.
 
-use crate::config::Config;
+use clevetura_cli::config::Config;
 
 pub fn describe() {
     let config = Config::load();
@@ -240,8 +240,8 @@ fn set_bool<'a>(field: &mut bool, value: &str, name: &str) -> Result<&'a str, St
     }
 }
 
-fn slider_action_to_cli(action: &crate::config::SliderAction) -> &'static str {
-    use crate::config::SliderAction;
+fn slider_action_to_cli(action: &clevetura_cli::config::SliderAction) -> &'static str {
+    use clevetura_cli::config::SliderAction;
     match action {
         SliderAction::Brightness => "brightness",
         SliderAction::Volume => "volume",
@@ -252,8 +252,8 @@ fn slider_action_to_cli(action: &crate::config::SliderAction) -> &'static str {
     }
 }
 
-fn cli_to_slider_action(value: &str) -> Result<crate::config::SliderAction, String> {
-    use crate::config::SliderAction;
+fn cli_to_slider_action(value: &str) -> Result<clevetura_cli::config::SliderAction, String> {
+    use clevetura_cli::config::SliderAction;
     let s: String =
         serde_json::from_str(value).map_err(|e| format!("Invalid string: {e}"))?;
     match s.as_str() {

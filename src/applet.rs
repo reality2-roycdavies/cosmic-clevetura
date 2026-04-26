@@ -7,9 +7,9 @@ use cosmic::surface::action::{app_popup, destroy_popup};
 use cosmic::widget::{self, text};
 use cosmic::Element;
 
-use crate::config::Config;
-use crate::keyboard::{self, KeyboardMode, KeyboardState};
-use crate::proto;
+use clevetura_cli::config::Config;
+use clevetura_cli::keyboard::{self, KeyboardMode, KeyboardState};
+use clevetura_cli::proto;
 
 const APP_ID: &str = "io.github.reality2_roycdavies.cosmic-clevetura";
 
@@ -431,7 +431,7 @@ enum ConnectionMode {
 /// the protobuf traffic from re-enabling AI touch processing.
 async fn send_settings(
     mode: &ConnectionMode,
-    ble_conn: &Option<crate::ble::BleConnection>,
+    ble_conn: &Option<clevetura_cli::ble::BleConnection>,
     settings: proto::AppSettings,
 ) -> Result<(), String> {
     match mode {
@@ -469,7 +469,7 @@ async fn run_background(
     event_tx: std::sync::mpsc::Sender<KeyboardEvent>,
 ) {
     let mut mode = ConnectionMode::None;
-    let mut ble_conn: Option<crate::ble::BleConnection> = None;
+    let mut ble_conn: Option<clevetura_cli::ble::BleConnection> = None;
 
     loop {
         // Process commands from UI
@@ -572,10 +572,10 @@ async fn run_background(
                 // No USB — try BLE only if we have a saved BLE address
                 // (BLE scanning is done manually via settings, not automatically)
                 if ble_conn.is_none() {
-                    let config = crate::config::Config::load();
+                    let config = clevetura_cli::config::Config::load();
                     if let Some(ref addr) = config.ble_address {
                         if let Ok(conn) =
-                            crate::ble::BleConnection::connect_by_address(addr).await
+                            clevetura_cli::ble::BleConnection::connect_by_address(addr).await
                         {
                             mode = ConnectionMode::Ble {
                                 address: addr.clone(),

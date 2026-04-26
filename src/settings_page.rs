@@ -8,7 +8,7 @@ use cosmic::iced::Length;
 use cosmic::widget::{self, button, settings, text, text_input};
 use cosmic::Element;
 
-use crate::config::{AppProfile, Config, SliderAction};
+use clevetura_cli::config::{AppProfile, Config, SliderAction};
 
 const SLIDER_ACTION_LABELS: &[&str] = &[
     "Backlight Brightness",
