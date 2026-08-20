@@ -24,6 +24,7 @@ clevetura-cli = { git = "https://github.com/reality2-roycdavies/clevetura-cli.gi
 # COSMIC GUI toolkit (applet mode for panel integration)
 libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = [
     "applet",
+    "tokio",
 ] }
 
 # Async runtime (still needed by applet's background BLE poller)

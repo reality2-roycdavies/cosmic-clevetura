@@ -2,7 +2,7 @@ use cosmic::app::{Core, Task};
 use cosmic::iced::widget::svg;
 use cosmic::iced::window::Id;
 use cosmic::iced::{Length, Rectangle};
-use cosmic::iced_runtime::core::window;
+use cosmic::iced::window;
 use cosmic::surface::action::{app_popup, destroy_popup};
 use cosmic::widget::{self, text};
 use cosmic::Element;
@@ -192,7 +192,7 @@ impl cosmic::Application for CleveturaApplet {
         let icon: Element<Message> = if self.state.connected {
             let theme = cosmic::theme::active();
             let cosmic_theme = theme.cosmic();
-            let fg = cosmic_theme.background.on;
+            let fg = cosmic_theme.on_bg_color();
             let color = format!(
                 "rgb({},{},{})",
                 (fg.red * 255.0) as u8,
@@ -224,11 +224,12 @@ impl cosmic::Application for CleveturaApplet {
                     Message::Surface(destroy_popup(id))
                 } else {
                     Message::Surface(app_popup::<CleveturaApplet>(
+                        |_| Default::default(),
                         move |state: &mut CleveturaApplet| {
                             let new_id = Id::unique();
                             state.popup = Some(new_id);
 
-                            let popup_width = 300u32;
+                            let popup_width = 380u32;
                             let popup_height = 380u32;
 
                             let mut popup_settings = state.core.applet.get_popup_settings(
@@ -301,7 +302,7 @@ impl CleveturaApplet {
         }
     }
 
-    fn popup_content(&self) -> widget::Column<'_, Message> {
+    fn popup_content(&self) -> Element<'_, Message> {
         use cosmic::iced::widget::{column, container, row, Space};
         use cosmic::iced::{Alignment, Color};
 
@@ -410,6 +411,7 @@ impl CleveturaApplet {
         ]
         .spacing(8)
         .padding(12)
+        .into()
     }
 }
 
