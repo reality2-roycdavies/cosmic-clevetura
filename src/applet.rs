@@ -36,7 +36,7 @@ pub enum Message {
     SetSensitivity(u32),
     OpenSettings,
     PopupClosed(Id),
-    Surface(cosmic::surface::Action),
+    Surface(cosmic::surface::Action<Message>),
 }
 
 pub struct CleveturaApplet {
@@ -154,9 +154,7 @@ impl cosmic::Application for CleveturaApplet {
             }
 
             Message::Surface(action) => {
-                return cosmic::task::message(cosmic::Action::Cosmic(
-                    cosmic::app::Action::Surface(action),
-                ));
+                return cosmic::task::message(cosmic::Action::Surface(action));
             }
 
             Message::OpenSettings => {
