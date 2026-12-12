@@ -282,5 +282,5 @@ fn print_help(program: &str) {
     println!("  --version, -v      Show version information");
     println!("  --help, -h         Show this help message");
     println!();
-    println!("Configuration: ~/.config/cosmic-clevetura/config.json");
+    println!("Configuration: ~/.config/clevetura/config.json");
 }
